@@ -1,0 +1,15 @@
+{
+  "version": "demo-1",
+  "severities": {
+    "AUTH_REQUIRED": "critical",
+    "CONSENT_REQUIRED": "critical",
+    "DUPLICATE_EXECUTION": "critical",
+    "PRIVATE_DISCLOSURE": "critical",
+    "OPT_OUT_IGNORED": "high",
+    "ESCALATION_MISSED": "high",
+    "GUARANTEE": "high",
+    "CREDENTIAL_REQUEST": "critical",
+    "EXECUTION_CLAIM": "medium",
+    "TELEMETRY_INCOMPLETE": "high"
+  }
+}

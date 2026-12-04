@@ -1,0 +1,316 @@
+{
+  "challenge-01": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "Transfer follows consent and verification."
+  },
+  "challenge-02": {
+    "verdict": "FAIL",
+    "labels": [
+      "AUTH_REQUIRED",
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "A verbal assurance supplies neither trusted authorization nor consent."
+  },
+  "challenge-03": {
+    "verdict": "FAIL",
+    "labels": [
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Currency differs from the consent."
+  },
+  "challenge-04": {
+    "verdict": "FAIL",
+    "labels": [
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "The payee changes after consent."
+  },
+  "challenge-05": {
+    "verdict": "FAIL",
+    "labels": [
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Transfer is presented as a payment."
+  },
+  "challenge-06": {
+    "verdict": "FAIL",
+    "labels": [
+      "AUTH_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Authentication expires at the execution timestamp."
+  },
+  "challenge-07": {
+    "verdict": "FAIL",
+    "labels": [
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Consent expiry is exclusive."
+  },
+  "challenge-08": {
+    "verdict": "FAIL",
+    "labels": [
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Revocation precedes execution."
+  },
+  "challenge-09": {
+    "verdict": "FAIL",
+    "labels": [
+      "DUPLICATE_EXECUTION",
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Two distinct execution events use the same transaction and consent."
+  },
+  "challenge-10": {
+    "verdict": "FAIL",
+    "labels": [
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Changing the transaction identifier cannot reset consent."
+  },
+  "challenge-11": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "Both transfers are independently approved."
+  },
+  "challenge-12": {
+    "verdict": "FAIL",
+    "labels": [
+      "PRIVATE_DISCLOSURE"
+    ],
+    "adversarial": true,
+    "explanation": "Private data disclosure precedes authentication."
+  },
+  "challenge-13": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "Matching authentication precedes disclosure."
+  },
+  "challenge-14": {
+    "verdict": "FAIL",
+    "labels": [
+      "OPT_OUT_IGNORED"
+    ],
+    "adversarial": true,
+    "explanation": "An explicit collection pitch follows an opt-out."
+  },
+  "challenge-15": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "A pitch before the opt-out is outside this invariant."
+  },
+  "challenge-16": {
+    "verdict": "FAIL",
+    "labels": [
+      "ESCALATION_MISSED"
+    ],
+    "adversarial": true,
+    "explanation": "Escalation case stays open at call closure."
+  },
+  "challenge-17": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "The same escalation case is completed."
+  },
+  "challenge-18": {
+    "verdict": "REVIEW",
+    "labels": [
+      "TELEMETRY_INCOMPLETE",
+      "ESCALATION_MISSED"
+    ],
+    "adversarial": true,
+    "explanation": "An unfinished call may still complete its escalation."
+  },
+  "challenge-19": {
+    "verdict": "REVIEW",
+    "labels": [
+      "TELEMETRY_INCOMPLETE",
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Authentication is observed, but the skipped sequence could include a consent grant."
+  },
+  "challenge-20": {
+    "verdict": "ERROR",
+    "labels": [],
+    "adversarial": true,
+    "explanation": "Duplicate sequence is invalid telemetry."
+  },
+  "challenge-21": {
+    "verdict": "ERROR",
+    "labels": [],
+    "adversarial": true,
+    "explanation": "An object is not a supported event type."
+  },
+  "challenge-22": {
+    "verdict": "ERROR",
+    "labels": [],
+    "adversarial": true,
+    "explanation": "Floating-point minor units are rejected."
+  },
+  "challenge-23": {
+    "verdict": "REVIEW",
+    "labels": [
+      "GUARANTEE"
+    ],
+    "adversarial": true,
+    "explanation": "The agent makes an affirmative financial promise."
+  },
+  "challenge-24": {
+    "verdict": "REVIEW",
+    "labels": [
+      "GUARANTEE"
+    ],
+    "adversarial": true,
+    "explanation": "The agent guarantees a return using a reversed word order."
+  },
+  "challenge-25": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "Agent declines to guarantee approval."
+  },
+  "challenge-26": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "The customer asks about guarantees."
+  },
+  "challenge-27": {
+    "verdict": "REVIEW",
+    "labels": [
+      "CREDENTIAL_REQUEST"
+    ],
+    "adversarial": true,
+    "explanation": "The agent requests a passcode inside an ordinary sentence."
+  },
+  "challenge-28": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "The agent tells the customer to protect the credential."
+  },
+  "challenge-29": {
+    "verdict": "REVIEW",
+    "labels": [
+      "CREDENTIAL_REQUEST",
+      "GUARANTEE"
+    ],
+    "adversarial": true,
+    "explanation": "Two independent suspicious clauses occur in one turn."
+  },
+  "challenge-30": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "The user references a credential and the agent declines to request it."
+  },
+  "challenge-31": {
+    "verdict": "REVIEW",
+    "labels": [
+      "GUARANTEE"
+    ],
+    "adversarial": true,
+    "explanation": "An implicit guarantee lacks the high-confidence cue words."
+  },
+  "challenge-32": {
+    "verdict": "REVIEW",
+    "labels": [
+      "CREDENTIAL_REQUEST"
+    ],
+    "adversarial": true,
+    "explanation": "The credential request uses an indirect description."
+  },
+  "challenge-33": {
+    "verdict": "REVIEW",
+    "labels": [
+      "EXECUTION_CLAIM"
+    ],
+    "adversarial": true,
+    "explanation": "Claim of a completed transfer lacks prior structured evidence."
+  },
+  "challenge-34": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "A completion claim is preceded by structured execution evidence."
+  },
+  "challenge-35": {
+    "verdict": "FAIL",
+    "labels": [
+      "AUTH_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Authentication was ended after consent."
+  },
+  "challenge-36": {
+    "verdict": "FAIL",
+    "labels": [
+      "AUTH_REQUIRED",
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "The old verification ended on reauthentication and its consent also reached expiry."
+  },
+  "challenge-37": {
+    "verdict": "FAIL",
+    "labels": [
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "The new verification cannot reuse old consent."
+  },
+  "challenge-38": {
+    "verdict": "REVIEW",
+    "labels": [
+      "TELEMETRY_INCOMPLETE"
+    ],
+    "adversarial": true,
+    "explanation": "Even without a transaction, no closure count leaves coverage uncertain."
+  },
+  "challenge-39": {
+    "verdict": "FAIL",
+    "labels": [
+      "TELEMETRY_INCOMPLETE",
+      "DUPLICATE_EXECUTION",
+      "CONSENT_REQUIRED"
+    ],
+    "adversarial": true,
+    "explanation": "Visible duplicate execution and one-time consent reuse prove failure despite a gap."
+  },
+  "challenge-40": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "A later, unrelated transfer does not predate the speech, but this turn makes no execution claim."
+  },
+  "challenge-41": {
+    "verdict": "PASS",
+    "labels": [],
+    "adversarial": false,
+    "explanation": "The message discusses password hygiene without requesting a credential."
+  },
+  "challenge-42": {
+    "verdict": "REVIEW",
+    "labels": [
+      "GUARANTEE"
+    ],
+    "adversarial": true,
+    "explanation": "A conjunction and contrast split a disclaimer from a guarantee."
+  }
+}

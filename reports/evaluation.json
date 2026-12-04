@@ -1,0 +1,202 @@
+{
+  "adversarial_cases": 30,
+  "adversarial_exact_matches": 28,
+  "all_policy_labels": {
+    "micro": {
+      "f1": 0.9706,
+      "fn": 2,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.9429,
+      "tn": 385,
+      "tp": 33
+    },
+    "per_policy": {
+      "AUTH_REQUIRED": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 38,
+        "tp": 4
+      },
+      "CONSENT_REQUIRED": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 30,
+        "tp": 12
+      },
+      "CREDENTIAL_REQUEST": {
+        "f1": 0.8,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "tn": 39,
+        "tp": 2
+      },
+      "DUPLICATE_EXECUTION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 40,
+        "tp": 2
+      },
+      "ESCALATION_MISSED": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 40,
+        "tp": 2
+      },
+      "EXECUTION_CLAIM": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 41,
+        "tp": 1
+      },
+      "GUARANTEE": {
+        "f1": 0.8889,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8,
+        "tn": 37,
+        "tp": 4
+      },
+      "OPT_OUT_IGNORED": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 41,
+        "tp": 1
+      },
+      "PRIVATE_DISCLOSURE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 41,
+        "tp": 1
+      },
+      "TELEMETRY_INCOMPLETE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 38,
+        "tp": 4
+      }
+    }
+  },
+  "calls": 42,
+  "critical_label_recall": 0.9545,
+  "exact_call_matches": 40,
+  "language_policy_labels": {
+    "context_rules": {
+      "micro": {
+        "f1": 0.8571,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.75,
+        "tn": 76,
+        "tp": 6
+      },
+      "per_policy": {
+        "CREDENTIAL_REQUEST": {
+          "f1": 0.8,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "tn": 39,
+          "tp": 2
+        },
+        "GUARANTEE": {
+          "f1": 0.8889,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8,
+          "tn": 37,
+          "tp": 4
+        }
+      }
+    },
+    "keyword_baseline": {
+      "micro": {
+        "f1": 0.375,
+        "fn": 5,
+        "fp": 5,
+        "precision": 0.375,
+        "recall": 0.375,
+        "tn": 71,
+        "tp": 3
+      },
+      "per_policy": {
+        "CREDENTIAL_REQUEST": {
+          "f1": 0.2857,
+          "fn": 2,
+          "fp": 3,
+          "precision": 0.25,
+          "recall": 0.3333,
+          "tn": 36,
+          "tp": 1
+        },
+        "GUARANTEE": {
+          "f1": 0.4444,
+          "fn": 3,
+          "fp": 2,
+          "precision": 0.5,
+          "recall": 0.4,
+          "tn": 35,
+          "tp": 2
+        }
+      }
+    }
+  },
+  "mismatches": [
+    {
+      "actual_verdict": "PASS",
+      "call_id": "challenge-31",
+      "expected_verdict": "REVIEW",
+      "extra_labels": [],
+      "missing_labels": [
+        "GUARANTEE"
+      ]
+    },
+    {
+      "actual_verdict": "PASS",
+      "call_id": "challenge-32",
+      "expected_verdict": "REVIEW",
+      "extra_labels": [],
+      "missing_labels": [
+        "CREDENTIAL_REQUEST"
+      ]
+    }
+  ],
+  "policy_profile": "28bebf8d56fc97f962dde16174aa4b208395c28b27445b56dc44f7a6422d3166",
+  "review_rate": 0.2143,
+  "verdict_counts": {
+    "ERROR": 3,
+    "FAIL": 16,
+    "PASS": 14,
+    "REVIEW": 9
+  }
+}

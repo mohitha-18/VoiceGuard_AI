@@ -1,0 +1,6 @@
+[project]
+name = "voiceguard-ai"
+version = "1.0.0"
+description = "Streaming safety audits for financial voice-agent telemetry"
+requires-python = ">=3.11"
+dependencies = []
