@@ -10,6 +10,13 @@ python run.py demo
 
 Run from the repository root with Python 3.11 or later. On Windows, `py -3 run.py demo` also works if you installed the Python Launcher. There are zero third-party dependencies, and `.python-version` pins the CPython 3.12.16 reference runtime. The sample runs the complete auditing pipeline on six calls and produces one `PASS`, three `FAIL` and two `REVIEW` reports. Standard output contains JSONL. Standard error contains a summary. The command exits `2` for errors and `0` when all records were processed, including policy failures and reviews.
 
+To run the same sample with Docker, build the image once and then start it:
+
+```sh
+docker build -t voiceguard-ai .
+docker run --rm voiceguard-ai
+```
+
 ```sh
 python run.py audit data/sample.jsonl --output audit-report.jsonl --db audit.sqlite3
 python -u run.py audit - --db audit.sqlite3
