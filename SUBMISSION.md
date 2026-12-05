@@ -5,7 +5,7 @@
 - **Candidate Name:** [Full Name]
 - **Institution & Roll Identifier:** [College Name | Roll Number]
 - **GitHub Repository Link:** [Reviewer-accessible URL]
-- **Target Commit Hash:** [Supply the frozen SHA with the coordinator handoff]
+- **Target Commit Hash:** `963654f33e3955553d6402cac6ec7364615ba639`
 
 ## 1. Problem Definition
 

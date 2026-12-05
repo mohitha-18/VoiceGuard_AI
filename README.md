@@ -54,8 +54,6 @@ The trust boundary is the upstream collector. In a production integration, authe
 
 ## Prepare the submission
 
-1. Fill in your candidate details and the reviewer-accessible GitHub URL in `SUBMISSION.md`.
-2. Commit the completed report and push the branch to the reviewer-accessible repository.
-3. Run `git rev-parse HEAD` to capture the exact frozen commit SHA. Give your coordinator your full name, roll number, problem number and title, GitHub URL, and this SHA.
-
-The report also asks for that hash in its header. Editing a commit to put its own SHA into the report changes the SHA. Confirm the coordinator’s preferred way to represent the hash in the report before freezing the commit.
+1. Commit the tested implementation and run `git rev-parse HEAD`. Put that SHA in the report header along with your candidate details and the reviewer-accessible GitHub URL.
+2. Commit the completed report, push the branch, and verify the demo and tests in a fresh clone of the pushed repository.
+3. Run `git rev-parse HEAD` on the pushed checkout to capture the final SHA. Give your coordinator your full name, roll number, problem number and title, GitHub URL, and this SHA. The report header identifies the tested implementation commit, and the coordinator receives the final commit that includes the report.
