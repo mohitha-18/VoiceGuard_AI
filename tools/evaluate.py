@@ -46,7 +46,6 @@ def evaluate_corpus(input_path, labels_path, auditor):
     truth, prediction, baseline = [], [], []
     verdicts, errors = Counter(), []
     seen, matched, adversarial_total, adversarial_matched = set(), 0, 0, 0
-    critical_positive, critical_matched = 0, 0
     with input_path.open("rb") as source:
         for line, raw, problem in read_records(source):
             if problem:
@@ -59,6 +58,8 @@ def evaluate_corpus(input_path, labels_path, auditor):
             result = auditor.audit(raw)
             verdicts[result["verdict"]] += 1
             wanted = set(expected["labels"])
+            if unknown := wanted - auditor.severities.keys():
+                raise ValueError(f"Challenge call {key} has unknown policy labels: {', '.join(sorted(unknown))}.")
             found = {item["policy_id"] for item in result["findings"]}
             truth.append(wanted)
             prediction.append(found)
@@ -68,21 +69,21 @@ def evaluate_corpus(input_path, labels_path, auditor):
             if expected["adversarial"]:
                 adversarial_total += 1
                 adversarial_matched += match
-            critical = {item for item in wanted if auditor.severities[item] == "critical"}
-            critical_positive += len(critical)
-            critical_matched += len(critical & found)
             if not match:
                 errors.append({"call_id": key, "expected_verdict": expected["verdict"], "actual_verdict": result["verdict"],
                                "missing_labels": sorted(wanted - found), "extra_labels": sorted(found - wanted)})
     if seen != labels.keys() or not seen:
         raise ValueError("Challenge inputs and labels must cover the same nonempty ID set.")
     language_truth = [items & LANGUAGE_LABELS for items in truth]
+    critical = {label for label, severity in auditor.severities.items() if severity == "critical"}
+    critical_metrics = label_metrics([items & critical for items in truth], [items & critical for items in prediction])
     return {
         "calls": len(seen), "policy_profile": auditor.profile,
         "exact_call_matches": matched, "verdict_counts": dict(verdicts),
         "review_rate": round(verdicts["REVIEW"] / len(seen), 4),
         "adversarial_exact_matches": adversarial_matched, "adversarial_cases": adversarial_total,
-        "critical_label_recall": round(critical_matched / critical_positive, 4) if critical_positive else None,
+        "critical_label_recall": critical_metrics["micro"]["recall"],
+        "critical_policy_labels": critical_metrics,
         "all_policy_labels": label_metrics(truth, prediction),
         "language_policy_labels": {
             "keyword_baseline": label_metrics(language_truth, baseline),

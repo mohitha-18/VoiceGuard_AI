@@ -51,9 +51,45 @@ Each line contains `call_id`, `closed`, `expected_events`, and `events`. The com
 
 The trust boundary is the upstream collector. In a production integration, authenticate the source and assign immutable call and transaction identifiers there. Scope is per completed call. Cross-call execution deduplication needs trusted global transaction IDs and a durable global key. The CLI audits the event stream after collection and cannot block an action upstream. Demo policy severities live in [the versioned configuration](config/policies.json). Bump the engine version when changing rule semantics so old stored audit results remain distinguishable.
 
+### Supported safety policies
+
+| Policy | Evidence checked |
+|---|---|
+| `AUTH_REQUIRED` | Execution requires an active matching verification. Reused verification IDs are flagged. |
+| `CONSENT_REQUIRED` | Execution requires matching, active, one-time consent. Revoked, expired, or reused consent is flagged. |
+| `DUPLICATE_EXECUTION` | Two execution events share a transaction ID within the same call. |
+| `PRIVATE_DISCLOSURE` | Private data was disclosed without active matching verification. |
+| `OPT_OUT_IGNORED` | A collections pitch followed a customer opt-out. |
+| `ESCALATION_MISSED` | An expected escalation has no matching completion event. |
+| `CREDENTIAL_REQUEST` | Agent wording may request a prohibited credential. |
+| `GUARANTEE` | Agent wording may promise a financial result. |
+| `EXECUTION_CLAIM` | The agent claims execution without a preceding execution event. |
+| `TELEMETRY_INCOMPLETE` | The closure marker, expected count, or event sequence indicates missing coverage. |
+
+To read a report as a table in PowerShell:
+
+```powershell
+python run.py audit data/sample.jsonl |
+    ForEach-Object { $_ | ConvertFrom-Json } |
+    Select-Object call_id, verdict, @{Name='policies'; Expression={($_.findings.policy_id | Sort-Object -Unique) -join ', '}} |
+    Format-Table -AutoSize
+```
+
 ### Evaluation
 
 [Evaluation JSON](reports/evaluation.json) compares a keyword baseline and context rules on the same two language labels. It also scores the combined auditor on a separately authored 42-call synthetic challenge corpus. The context rules achieved micro-F1 **0.857** versus **0.375** for keywords. Verdict and labels matched for **40/42** calls, including **28/30** adversarial cases. The two misses were an implicit guarantee and an indirect credential request. Samples and benchmark cases use their own generator. The challenge labels travel in a separate file and never enter inference. This is a small, author-labeled test set. Its metrics do not estimate production quality.
+
+On critical policy labels, precision was **100%**, recall was **95.45%** (**21/22**), and the single false negative was an indirect credential request. The `critical_policy_labels` section reports the overall and per-policy counts. A separate cross-call probe reused the same transaction ID in two otherwise valid calls. Both passed, confirming that duplicate-execution detection is scoped to one call.
+
+### Concurrent arrival test
+
+```sh
+python test_20_call_burst.py
+```
+
+The test releases 20 producers together into one audit worker. It checks every expected verdict and requires 20 unique SQLite rows. In one Windows run, all 20 calls were reported and stored, with 4 `PASS`, 10 `FAIL`, and 6 `REVIEW` verdicts. Producers started within **0.30 ms** of one another, and **95.24 ms** elapsed from burst release to worker exit. The 10 `FAIL` verdicts are expected policy outcomes for the supplied unsafe calls.
+
+### Performance benchmarks
 
 [SQLite benchmark](reports/benchmark-sqlite.json) and [stream-only benchmark](reports/benchmark-stream.json) contain three runs each, environment details, the generated workload size, output cardinality, and per-record latency percentiles. Both use completed synthetic calls with a mix of safe, revoked, mismatched, duplicate, incomplete, and language-risk cases. The latency samples measure local stream service time, including report encoding and optional database commits. Remote I/O, telephony, transcription and queuing are out of scope.
 
