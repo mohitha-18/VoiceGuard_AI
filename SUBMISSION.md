@@ -5,7 +5,7 @@
 - **Candidate Name:** [Full Name]
 - **Institution & Roll Identifier:** [College Name | Roll Number]
 - **GitHub Repository Link:** [Reviewer-accessible URL]
-- **Target Commit Hash:** `1b760918fa9d944b350d79633a19e3aae9511249`
+- **Target Commit Hash:** `4d7d2b46b143791e7463f59d4a8b0df0f2dbae0e`
 
 ## 1. Problem Definition
 
@@ -35,11 +35,13 @@ Observed executions require active authentication and unused, unrevoked consent 
 
 On Windows 11 x64 (Intel model 186, 12 logical CPUs, CPython 3.12.16, SQLite 3.53.1), three 100,000-call runs per mode averaged 15.33 synthetic events per call. Median throughput was 1,127 calls/s with SQLite and 8,908 without it. Median SQLite p95 and p99 service latency across runs were 1.89 ms and 2.82 ms. Each run reported all 100,000 calls with zero errors, and every SQLite run had 100,000 unique rows. Timing covers local JSONL input, audit, encoding, and writes.
 
-On a separate, author-labeled 42-call synthetic challenge set, verdict and labels matched 40 calls, including 28/30 adversarial cases. For the two language labels, micro-F1 was 0.857 versus 0.375 for keywords. Two indirect statements were missed. The results measure the included workload and corpus.
+On a separate, author-labeled 42-call synthetic challenge set, verdict and labels matched 40 calls, including 28/30 adversarial cases. Critical-policy precision was 100% and recall was 95.45% (21/22), with one missed indirect credential request. For the two language labels, micro-F1 was 0.857 versus 0.375 for keywords. The second miss was an implied guarantee.
+
+In one Windows burst run, 20 producers started within 0.30 ms of one another. One worker produced all 20 expected verdicts and 20 unique SQLite rows in 95.24 ms from burst release to worker exit.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-Completed-call processing provides simple replay and ordering. Detection arrives after collection. At ten times the daily volume, the average rises from 1.16 to 11.57 calls/s. Under sustained peaks near measured capacity, the single SQLite writer and durable commits constrain throughput. For higher peaks, partition ingestion by call ID, use bounded queues and parallel verifier workers, and batch writes behind a durable idempotency key. Add global transaction identifiers before extending duplicate detection across calls. Indirect phrasing, collection omissions and transcript errors remain detection risks.
+Completed-call processing provides simple replay and ordering. Detection arrives after collection. At ten times the daily volume, the average rises from 1.16 to 11.57 calls/s. Under sustained peaks near measured capacity, the single SQLite writer and durable commits constrain throughput. For higher peaks, partition ingestion by call ID, use bounded queues and parallel verifier workers, and batch writes behind a durable idempotency key. A probe repeating one transaction ID across distinct calls produced two passes. Global transaction identifiers and a shared index would extend duplicate detection beyond a single call. Indirect phrasing, collection omissions and transcript errors remain detection risks.
 
 ## 8. AI Assistance Audit Log
 
