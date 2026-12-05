@@ -2,9 +2,9 @@
 
 **Problem 4 — AI Voice Agent Safety & Invariant Verification**
 
-- **Candidate Name:** [Full Name]
-- **Institution & Roll Identifier:** [College Name | Roll Number]
-- **GitHub Repository Link:** [Reviewer-accessible URL]
+- **Candidate Name:** Daggupati Mohitha
+- **Institution & Roll Identifier:** VIT - AP | 23BCE7642
+- **GitHub Repository Link:** https://github.com/mohitha-18/VoiceGuard_AI
 - **Target Commit Hash:** `4d7d2b46b143791e7463f59d4a8b0df0f2dbae0e`
 
 ## 1. Problem Definition
