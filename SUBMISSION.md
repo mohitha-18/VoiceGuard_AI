@@ -5,7 +5,7 @@
 - **Candidate Name:** Daggupati Mohitha
 - **Institution & Roll Identifier:** VIT - AP | 23BCE7642
 - **GitHub Repository Link:** https://github.com/mohitha-18/VoiceGuard_AI
-- **Target Commit Hash:** `4d7d2b46b143791e7463f59d4a8b0df0f2dbae0e`
+- **Target Commit Hash:** `7af2f4644f046bc53257bf203caa19aaedee4c39`
 
 ## 1. Problem Definition
 
